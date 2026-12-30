@@ -1,0 +1,33 @@
+# Copy this file to campaigns.yaml. After changing it, run: docker compose restart bot
+#
+# Each campaign is one keyword offer. Only id, keywords and link are required.
+# Follow requirement, email collection and follow-up are all off unless you turn them on.
+campaigns:
+  - id: guide
+    enabled: true
+    keywords: ["guide"]
+    match: word            # word | exact | contains
+    link: "https://example.com/your-guide"
+    # posts: ["1234567890"]  # media ids; leave out to watch all posts
+    public_replies:          # one is picked at random; leave out for no public reply
+      - "Sent you a DM!"
+      - "Check your messages."
+    message: "Thanks for commenting! Tap below and I'll send it."
+    button: "Send it to me"
+    delivery_message: "Here is your link: {url}"
+
+    require_follow: false
+    follow_message: "Please follow this account, then tap the button below."
+    follow_button: "I'm following"
+
+    collect_email: false
+    email_question: "Want updates by email too?"
+    email_yes: "Yes, email me"
+    email_no: "No thanks"
+    email_prompt: "What's your email address?"
+    consent_line: "By sending your email you agree to receive updates. Reply STOP to opt out."
+
+    # One reminder if they tapped but did not finish (at most 23 hours later)
+    # followup:
+    #   after_hours: 20
+    #   text: "Still want it? Tap below."

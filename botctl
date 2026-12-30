@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run a bot command inside the container, e.g. ./botctl status
+cd "$(dirname "$0")" || exit 1
+# Without a terminal (for example "> leads.csv") switch off Docker's terminal mode, which would change the output.
+if [ -t 0 ] && [ -t 1 ]; then flag=""; else flag="-T"; fi
+exec docker compose run --rm --no-deps $flag bot python -m app.cli "$@"

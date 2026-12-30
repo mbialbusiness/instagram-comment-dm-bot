@@ -1,0 +1,26 @@
+{
+	email {$ACME_EMAIL}
+	# Use one certificate authority only (Caddy would otherwise also try ZeroSSL).
+	acme_ca https://acme-v02.api.letsencrypt.org/directory
+}
+
+{$BOT_DOMAIN} {
+	# Only Meta's webhook is public. Everything else, including the status page, returns 404.
+	@webhook {
+		path /webhook
+		method GET POST
+	}
+
+	handle @webhook {
+		request_body {
+			max_size 256KB
+		}
+		reverse_proxy bot:8000 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
